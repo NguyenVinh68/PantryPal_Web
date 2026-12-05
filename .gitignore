@@ -1,0 +1,20 @@
+# Dependencies and build output
+**/node_modules/
+**/dist/
+**/build/
+**/coverage/
+
+# Local secrets and environment files
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Deployment and local editor state
+**/.vercel/
+*.log
+*.local
+.DS_Store
+Thumbs.db
