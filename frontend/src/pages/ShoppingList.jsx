@@ -137,6 +137,7 @@ function ShoppingList() {
     }
 
     function openCreateForm() {
+        window.scrollTo({ top: 0, behavior: "smooth" });
         setSelectedList(null);
         setForm(initialForm);
         setIsEditing(false);
@@ -146,6 +147,7 @@ function ShoppingList() {
     }
 
     function openEditForm(list) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
         setSelectedList(list);
 
         setForm({
@@ -256,6 +258,8 @@ function ShoppingList() {
     }
 
     async function handlePurchaseChange(listId, itemId, checked) {
+        setMessage("");
+        setError("");
         try {
             await api.patch(
                 `/shopping-lists/${listId}/items/${itemId}`,
@@ -276,6 +280,7 @@ function ShoppingList() {
     }
 
     async function openDetail(id) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
         try {
             const response = await api.get(`/shopping-lists/${id}`);
 
@@ -298,11 +303,12 @@ function ShoppingList() {
         <div className="page">
             <div className="page-header">
                 <div>
+                    <p className="eyebrow">PANTRYPAL <span className="eyebrow-divider">/</span> ĐI CHỢ</p>
                     <h1>Danh sách mua sắm</h1>
-                    <p>Quản lý các nguyên liệu cần mua.</p>
+                    <p className="subtitle">Ghi lại những gì cần mua và đánh dấu khi đã bỏ vào giỏ.</p>
                 </div>
 
-                <button onClick={openCreateForm}>
+                <button className="btn btn-primary" type="button" onClick={openCreateForm}>
                     + Tạo danh sách
                 </button>
             </div>
@@ -360,7 +366,7 @@ function ShoppingList() {
                         <h3>Nguyên liệu cần mua</h3>
 
                         {form.items.map((item, index) => (
-                            <div className="content-card" key={index}>
+                            <div className="nested-card" key={index}>
                                 <h4>Nguyên liệu {index + 1}</h4>
 
                                 <div className="form-group">
@@ -455,7 +461,7 @@ function ShoppingList() {
                                     />
                                 </div>
 
-                                <button
+                                <button className="btn btn-ghost-danger btn-sm"
                                     type="button"
                                     onClick={() => removeItem(index)}
                                 >
@@ -470,7 +476,7 @@ function ShoppingList() {
                             ))}
                         </datalist>
 
-                        <button
+                        <button className="btn btn-secondary btn-dashed"
                             type="button"
                             onClick={addItem}
                         >
@@ -478,11 +484,11 @@ function ShoppingList() {
                         </button>
 
                         <div className="form-actions">
-                            <button type="submit">
+                            <button className="btn btn-primary" type="submit">
                                 {isEditing ? "Cập nhật" : "Lưu danh sách"}
                             </button>
 
-                            <button
+                            <button className="btn btn-secondary"
                                 type="button"
                                 onClick={cancelForm}
                             >
@@ -495,18 +501,17 @@ function ShoppingList() {
 
             {selectedList && (
                 <div className="content-card">
-                    <div className="page-header">
+                    <div className="section-heading">
                         <div>
                             <h2>{selectedList.list_name}</h2>
-                            <p>
-                                Trạng thái:{" "}
+                            <span className={`badge ${selectedList.status === "active" ? "badge-pending" : "badge-approved"}`}>
                                 {selectedList.status === "active"
                                     ? "Đang thực hiện"
                                     : "Hoàn thành"}
-                            </p>
+                            </span>
                         </div>
 
-                        <button onClick={() => setSelectedList(null)}>
+                        <button className="btn btn-secondary" type="button" onClick={() => setSelectedList(null)}>
                             Đóng chi tiết
                         </button>
                     </div>
@@ -514,7 +519,7 @@ function ShoppingList() {
                     <h3>Nguyên liệu</h3>
 
                     {selectedList.items.length === 0 ? (
-                        <p>Danh sách chưa có nguyên liệu.</p>
+                        <p className="status-message">Danh sách chưa có nguyên liệu.</p>
                     ) : (
                         <div className="table-container">
                             <table>
@@ -529,10 +534,12 @@ function ShoppingList() {
 
                                 <tbody>
                                     {selectedList.items.map((item) => (
-                                        <tr key={item.id}>
+                                        <tr key={item.id} className={item.is_purchased ? "is-done" : ""}>
                                             <td>
                                                 <input
                                                     type="checkbox"
+                                                    className="check-input"
+                                                    aria-label={`Đã mua ${item.ingredient_name}`}
                                                     checked={Boolean(item.is_purchased)}
                                                     onChange={(e) =>
                                                         handlePurchaseChange(
@@ -565,7 +572,7 @@ function ShoppingList() {
                     <h2>Tất cả danh sách</h2>
 
                     {lists.length === 0 ? (
-                        <p>Chưa có danh sách mua sắm nào.</p>
+                        <div className="empty-state"><span className="empty-state-icon">🛒</span><strong>Chưa có danh sách mua sắm nào</strong><p>Tạo danh sách mới hoặc sinh tự động từ một thực đơn.</p></div>
                     ) : (
                         <div className="table-container">
                             <table>
@@ -581,18 +588,21 @@ function ShoppingList() {
                                 <tbody>
                                     {lists.map((list) => (
                                         <tr key={list.id}>
-                                            <td>{list.list_name}</td>
+                                            <td><strong>{list.list_name}</strong></td>
 
                                             <td>{list.items.length}</td>
 
                                             <td>
-                                                {list.status === "active"
-                                                    ? "Đang thực hiện"
-                                                    : "Hoàn thành"}
+                                                <span className={`badge ${list.status === "active" ? "badge-pending" : "badge-approved"}`}>
+                                                    {list.status === "active"
+                                                        ? "Đang thực hiện"
+                                                        : "Hoàn thành"}
+                                                </span>
                                             </td>
 
                                             <td>
-                                                <button
+                                                <div className="action-group">
+                                                <button className="btn btn-secondary btn-sm" type="button"
                                                     onClick={() =>
                                                         openDetail(list.id)
                                                     }
@@ -600,7 +610,7 @@ function ShoppingList() {
                                                     Chi tiết
                                                 </button>
 
-                                                <button
+                                                <button className="btn btn-secondary btn-sm" type="button"
                                                     onClick={() =>
                                                         openEditForm(list)
                                                     }
@@ -608,13 +618,14 @@ function ShoppingList() {
                                                     Sửa
                                                 </button>
 
-                                                <button
+                                                <button className="btn btn-danger btn-sm" type="button"
                                                     onClick={() =>
                                                         handleDelete(list.id)
                                                     }
                                                 >
                                                     Xóa
                                                 </button>
+                                            </div>
                                             </td>
                                         </tr>
                                     ))}

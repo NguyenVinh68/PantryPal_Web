@@ -21,6 +21,7 @@ PantryPal giúp bạn theo dõi thực phẩm trong kho, lưu công thức từ 
 ## 📚 Mục lục
 
 - [Tính năng](#-tính-năng)
+- [Giao diện](#-giao-diện)
 - [Công nghệ](#-công-nghệ)
 - [Cấu trúc dự án](#-cấu-trúc-dự-án)
 - [Yêu cầu](#-yêu-cầu)
@@ -28,6 +29,7 @@ PantryPal giúp bạn theo dõi thực phẩm trong kho, lưu công thức từ 
 - [Cấu hình môi trường](#-cấu-hình-môi-trường)
 - [API](#-api)
 - [Triển khai lên Vercel](#-triển-khai-lên-vercel)
+- [Nhật ký thay đổi](#-nhật-ký-thay-đổi)
 - [Quyền riêng tư và lưu ý](#-quyền-riêng-tư-và-lưu-ý)
 - [Tác giả](#-tác-giả)
 
@@ -38,13 +40,24 @@ PantryPal giúp bạn theo dõi thực phẩm trong kho, lưu công thức từ 
 | Khu vực | Chức năng |
 |---|---|
 | **Tài khoản** | Đăng ký, đăng nhập và quản lý phiên đăng nhập bằng JWT. |
-| **Kho thực phẩm** | Thêm, sửa, xóa và xem nguyên liệu; lưu loại thực phẩm, số lượng, đơn vị và hạn dùng. |
+| **Kho thực phẩm** | Thêm, sửa, xóa, tìm kiếm nguyên liệu; lưu loại thực phẩm, số lượng, đơn vị, vị trí và hạn dùng. Ba ô tóm tắt *Đã hết hạn / Sắp hết hạn / Còn hạn* vừa đếm số lượng vừa bấm để lọc bảng. |
 | **Công thức** | Tạo công thức từ nguyên liệu trong kho, xem nguyên liệu có sẵn/còn thiếu và quản lý công thức cá nhân. |
 | **Bạn bè và chia sẻ** | Tìm người dùng, gửi và xử lý lời mời kết bạn; chia sẻ công thức với bạn bè và lưu công thức được chia sẻ thành bản riêng. |
-| **Thực đơn** | Lập kế hoạch bữa ăn theo ngày và quản lý các món trong kế hoạch. |
+| **Thực đơn** | Lập kế hoạch bữa ăn theo ngày và bữa (sáng/trưa/tối/phụ), chọn số khẩu phần cho từng món. |
 | **Danh sách mua sắm** | Tạo danh sách thủ công hoặc từ kế hoạch bữa ăn, cập nhật trạng thái đã mua. |
-| **Trợ lý AI** | Gợi ý món từ kho nguyên liệu và trả lời câu hỏi về nấu ăn bằng tiếng Việt qua Groq. |
-| **Tổng quan** | Xem thông tin tóm tắt về kho và kế hoạch trong giao diện PantryPal. |
+| **Trợ lý AI** | Gợi ý món từ kho nguyên liệu và trả lời câu hỏi về nấu ăn bằng tiếng Việt qua Groq. Chỉ hoạt động sau khi người dùng đồng ý gửi dữ liệu kho; câu trả lời hiển thị có định dạng (tiêu đề, chữ đậm, danh sách). |
+| **Tổng quan** | Số nguyên liệu trong kho, sắp hết hạn, đã quá hạn, số nhóm thực phẩm và danh sách nguyên liệu gần nhất. |
+
+---
+
+## 🎨 Giao diện
+
+- Phong cách "bếp nhà": nền giấy ấm, màu chủ đạo xanh lá `#1f5f45`, điểm nhấn cam `#e0673a`, font **Be Vietnam Pro** hiển thị tốt tiếng Việt.
+- Thanh điều hướng bên trái có icon; trên điện thoại (≤ 900px) chuyển thành thanh trên cùng cuộn ngang.
+- Trang đăng nhập/đăng ký có khối giới thiệu tính năng bên cạnh form.
+- Hạn dùng được tô màu theo tình trạng: đỏ (hết hạn), cam (sắp hết hạn), xanh (còn hạn), xám (chưa cập nhật).
+- Bấm **Sửa** hoặc **Chi tiết** sẽ tự cuộn tới form/khối chi tiết; ngày hiển thị dạng `dd/mm/yyyy`.
+- Kiểm tra ở các độ rộng 375px, 1024px và 1366px: không có trang nào bị tràn ngang.
 
 ---
 
@@ -83,10 +96,12 @@ PantryPal/
 ├── frontend/
 │   ├── public/               # Icon và tài nguyên tĩnh
 │   ├── src/
+│   │   ├── components/       # Icon SVG và bộ hiển thị Markdown cho câu trả lời AI
 │   │   ├── context/          # Trạng thái đăng nhập
 │   │   ├── pages/            # Các màn hình ứng dụng
 │   │   ├── services/         # Kết nối API
-│   │   ├── App.jsx
+│   │   ├── App.jsx           # Khung ứng dụng, điều hướng
+│   │   ├── App.css           # Toàn bộ giao diện (design tokens, component, responsive)
 │   │   └── index.css
 │   ├── vercel.json           # Rewrite cho ứng dụng một trang
 │   └── package.json
@@ -251,7 +266,14 @@ Authorization: Bearer <JWT>
 
 ## ☁️ Triển khai lên Vercel
 
-PantryPal dùng hai Vercel project: frontend lấy thư mục gốc `frontend`, API lấy thư mục gốc `backend`. API cần MySQL-compatible database có thể truy cập từ cloud.
+PantryPal dùng hai Vercel project nối với repository này:
+
+| Project | Thư mục gốc | Địa chỉ |
+|---|---|---|
+| `pantrypal-web` | `frontend` | [pantrypal-web-flax.vercel.app](https://pantrypal-web-flax.vercel.app) |
+| `pantrypal-api` | `backend` | [pantrypal-api.vercel.app](https://pantrypal-api.vercel.app/api/health) |
+
+Mỗi lần push lên nhánh `main`, Vercel tự build và deploy lại cả hai project. Các nhánh khác tạo bản Preview riêng. API cần MySQL-compatible database có thể truy cập từ cloud (ví dụ TiDB Cloud).
 
 Hướng dẫn tạo database, cấu hình biến môi trường, CORS và deploy từng project nằm trong [`DEPLOY_VERCEL.md`](DEPLOY_VERCEL.md).
 
@@ -264,6 +286,19 @@ Hướng dẫn tạo database, cấu hình biến môi trường, CORS và deplo
 - Khi dùng tính năng AI, câu hỏi, một phần lịch sử hội thoại và tối đa 60 nguyên liệu trong kho (tên, loại, số lượng, đơn vị, hạn dùng) được gửi từ backend đến Groq để tạo câu trả lời.
 - AI có thể trả lời sai. Hãy tự kiểm tra dị ứng, hạn sử dụng và hướng dẫn an toàn thực phẩm trước khi nấu.
 - Database cloud mới chỉ có schema; dữ liệu local không tự động được chuyển lên.
+
+---
+
+## 📝 Nhật ký thay đổi
+
+### Tháng 12/2026 — Giao diện mới và sửa lỗi
+
+- Thiết kế lại toàn bộ giao diện (xem mục [Giao diện](#-giao-diện)).
+- **Sửa lỗi hạn dùng lệch 1 ngày:** cột `DATE` của MySQL trước đây bị chuyển sang giờ UTC nên ở múi giờ Việt Nam (UTC+7) nhập ngày 11 lại hiện ngày 10. Backend giờ trả ngày dạng `YYYY-MM-DD` (`dateStrings` trong `backend/src/config/db.js`).
+- Nút **Lưu bản sao** ở trang Bạn bè chuyển ngay sang **Đã lưu** sau khi lưu, không cần tải lại trang.
+- Trang Tổng quan hiển thị đúng nhóm thực phẩm và số nhóm (trước đây luôn là "Chưa phân loại" và 0).
+- Câu trả lời AI hiển thị định dạng Markdown thay vì ký hiệu `**`, `###`.
+- Danh sách mua sắm không còn giữ thông báo cũ sau khi đánh dấu đã mua.
 
 ---
 

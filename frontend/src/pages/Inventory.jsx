@@ -210,6 +210,7 @@ function Inventory() {
 
     const handleEdit = (item) => {
         setEditingId(item.id);
+        window.scrollTo({ top: 0, behavior: "smooth" });
 
         setForm({
             name: item.name || "",
@@ -282,19 +283,23 @@ const safeCount = ingredients.filter(
 
             {message && <div className="success-message" role="status">{message}</div>}
             {error && <div className="error-message" role="alert">{error}</div>}
-<section className="content-card inventory-expiry-card">
-    <h2>Tình trạng hạn sử dụng</h2>
-
-    {loading ? (
-        <p className="status-message">Đang kiểm tra hạn sử dụng...</p>
-    ) : (
-        <div className="action-group">
-            <span className="badge badge-rejected">Đã hết hạn: {expiredCount} nguyên liệu</span>
-            <span className="badge badge-pending">Sắp hết hạn (trong 7 ngày): {warningCount} nguyên liệu</span>
-            <span className="badge badge-approved">Còn hạn: {safeCount} nguyên liệu</span>
-        </div>
-    )}
-</section>
+            <section className="expiry-summary" aria-label="Tình trạng hạn sử dụng">
+                <button type="button" className={`expiry-tile tile-danger ${filterStatus === "expired" ? "is-active" : ""}`} aria-pressed={filterStatus === "expired"} aria-label={`Lọc: Đã hết hạn (${loading ? "đang tải" : expiredCount} nguyên liệu)`} onClick={() => setFilterStatus(filterStatus === "expired" ? "all" : "expired")}>
+                    <span className="expiry-tile-label">Đã hết hạn</span>
+                    <strong>{loading ? "—" : expiredCount}</strong>
+                    <span className="expiry-tile-note">nguyên liệu cần xử lý</span>
+                </button>
+                <button type="button" className={`expiry-tile tile-warning ${filterStatus === "warning" ? "is-active" : ""}`} aria-pressed={filterStatus === "warning"} aria-label={`Lọc: Sắp hết hạn (${loading ? "đang tải" : warningCount} nguyên liệu)`} onClick={() => setFilterStatus(filterStatus === "warning" ? "all" : "warning")}>
+                    <span className="expiry-tile-label">Sắp hết hạn</span>
+                    <strong>{loading ? "—" : warningCount}</strong>
+                    <span className="expiry-tile-note">trong 7 ngày tới</span>
+                </button>
+                <button type="button" className={`expiry-tile tile-safe ${filterStatus === "safe" ? "is-active" : ""}`} aria-pressed={filterStatus === "safe"} aria-label={`Lọc: Còn hạn (${loading ? "đang tải" : safeCount} nguyên liệu)`} onClick={() => setFilterStatus(filterStatus === "safe" ? "all" : "safe")}>
+                    <span className="expiry-tile-label">Còn hạn</span>
+                    <strong>{loading ? "—" : safeCount}</strong>
+                    <span className="expiry-tile-note">nguyên liệu an toàn</span>
+                </button>
+            </section>
             <section className="content-card">
                 <div className="inventory-form-heading">
                     <div>
@@ -470,11 +475,13 @@ const safeCount = ingredients.filter(
                             <tbody>
                                 {filteredIngredients.map((item) => (
                                     <tr key={item.id}>
-                                        <td><span className="food-icon" aria-hidden="true">{getFoodIcon(item.food_type)}</span>{" "}{item.name}</td>
+                                        <td><div className="cell-food"><span className="food-icon" aria-hidden="true">{getFoodIcon(item.food_type)}</span><strong>{item.name}</strong></div></td>
                                         <td>{item.quantity} {item.unit}</td>
                                         <td>{formatDate(item.expiry_date) || "Chưa có"}</td>
                                         <td>
-                                            {getExpiryStatus(item.expiry_date).label}
+                                            <span className={`status-pill status-${getExpiryStatus(item.expiry_date).type}`}>
+                                                {getExpiryStatus(item.expiry_date).label}
+                                            </span>
                                         </td>
                                         <td>{item.storage_location || "Chưa có"}</td>
                                         <td>

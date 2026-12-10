@@ -10,6 +10,14 @@ const mealTypes = [
 ];
 
 // Chuyển ngày từ API về định dạng YYYY-MM-DD theo giờ Việt Nam
+// Hiển thị dd/mm/yyyy cho người dùng (formatDate giữ YYYY-MM-DD cho ô nhập ngày)
+function formatDisplayDate(value) {
+    const date = formatDate(value);
+    if (!date) return "";
+    const [year, month, day] = date.split("-");
+    return `${day}/${month}/${year}`;
+}
+
 function formatDate(value) {
     if (!value) return "";
 
@@ -128,6 +136,7 @@ function MealPlans() {
 
     // Mở biểu mẫu tạo mới
     const openCreateForm = () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
         setEditingId(null);
         setSelectedPlan(null);
 
@@ -153,6 +162,7 @@ function MealPlans() {
 
     // Mở biểu mẫu chỉnh sửa
     const openEditForm = (plan) => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
         setEditingId(plan.id);
         setSelectedPlan(null);
 
@@ -320,6 +330,7 @@ const handleGenerateShoppingList = async (plan) => {
 };
     // Xem chi tiết
     const handleViewDetail = async (id) => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
         try {
             setError("");
 
@@ -346,17 +357,18 @@ const handleGenerateShoppingList = async (plan) => {
         <div className="page">
             <div className="page-header">
                 <div>
+                    <p className="eyebrow">PANTRYPAL <span className="eyebrow-divider">/</span> THỰC ĐƠN</p>
                     <h1>Quản lý thực đơn</h1>
-                    <p>Tạo và quản lý kế hoạch ăn uống của bạn.</p>
+                    <p className="subtitle">Lên kế hoạch bữa ăn cho cả tuần, rồi tạo danh sách đi chợ chỉ với một cú nhấp.</p>
                 </div>
 
-                <button onClick={openCreateForm}>
+                <button className="btn btn-primary" type="button" onClick={openCreateForm}>
                     + Tạo thực đơn
                 </button>
             </div>
 
-            {error && <p style={{ color: "red" }}>{error}</p>}
-            {message && <p style={{ color: "green" }}>{message}</p>}
+            {error && <div className="error-message" role="alert">{error}</div>}
+            {message && <div className="success-message" role="status">{message}</div>}
 
             {/* Biểu mẫu tạo và chỉnh sửa */}
             {showForm && (
@@ -406,7 +418,7 @@ const handleGenerateShoppingList = async (plan) => {
                         <h3>Danh sách món ăn</h3>
 
                         {form.items.map((item, index) => (
-                            <div className="content-card" key={index}>
+                            <div className="nested-card" key={index}>
                                 <h4>Món ăn {index + 1}</h4>
 
                                 <div className="form-group">
@@ -511,7 +523,7 @@ const handleGenerateShoppingList = async (plan) => {
                                     />
                                 </div>
 
-                                <button
+                                <button className="btn btn-ghost-danger btn-sm"
                                     type="button"
                                     onClick={() => removeItem(index)}
                                     disabled={form.items.length === 1}
@@ -521,16 +533,16 @@ const handleGenerateShoppingList = async (plan) => {
                             </div>
                         ))}
 
-                        <button type="button" onClick={addItem}>
+                        <button className="btn btn-secondary btn-dashed" type="button" onClick={addItem}>
                             + Thêm món ăn
                         </button>
 
                         <div className="form-actions">
-                            <button type="submit" disabled={saving}>
+                            <button className="btn btn-primary" type="submit" disabled={saving}>
                                 {saving ? "Đang lưu..." : "Lưu thực đơn"}
                             </button>
 
-                            <button
+                            <button className="btn btn-secondary"
                                 type="button"
                                 onClick={() => setShowForm(false)}
                             >
@@ -546,37 +558,40 @@ const handleGenerateShoppingList = async (plan) => {
                 <section className="content-card">
                     <h2>{selectedPlan.plan_name}</h2>
 
-                    <p>
-                        Thời gian: {formatDate(selectedPlan.start_date)}
+                    <p className="meta-note">
+                        Thời gian: {formatDisplayDate(selectedPlan.start_date)}
                         {" - "}
-                        {formatDate(selectedPlan.end_date)}
+                        {formatDisplayDate(selectedPlan.end_date)}
                     </p>
 
                     <h3>Các món trong thực đơn</h3>
 
                     {selectedPlan.items.length === 0 ? (
-                        <p>Chưa có món ăn nào.</p>
+                        <p className="status-message">Chưa có món ăn nào.</p>
                     ) : (
-                        <div>
+                        <div className="plan-item-grid">
                             {selectedPlan.items.map((item) => (
-                                <div className="content-card" key={item.id}>
+                                <div className="nested-card plan-item-card" key={item.id}>
+                                    <span className="badge badge-pending">{getMealLabel(item.meal_type)}</span>
                                     <strong>{item.recipe_title}</strong>
-                                    <p>Ngày: {formatDate(item.planned_date)}</p>
-                                    <p>Bữa: {getMealLabel(item.meal_type)}</p>
-                                    <p>Khẩu phần: {item.servings}</p>
-                                    <p>Ghi chú: {item.notes || "Không có"}</p>
+                                    <p className="meta-note">{formatDisplayDate(item.planned_date)} · {item.servings} khẩu phần</p>
+                                    {item.notes && <p className="meta-note">{item.notes}</p>}
                                 </div>
                             ))}
                         </div>
                     )}
 
-                    <button onClick={() => openEditForm(selectedPlan)}>
+                    <div className="form-actions">
+
+                        <button className="btn btn-primary" type="button" onClick={() => openEditForm(selectedPlan)}>
                         Chỉnh sửa
                     </button>
 
-                    <button onClick={() => setSelectedPlan(null)}>
+                    <button className="btn btn-secondary" type="button" onClick={() => setSelectedPlan(null)}>
                         Đóng chi tiết
                     </button>
+
+                    </div>
                 </section>
             )}
 
@@ -586,7 +601,7 @@ const handleGenerateShoppingList = async (plan) => {
                     <h2>Danh sách thực đơn</h2>
 
                     {plans.length === 0 ? (
-                        <p>Chưa có thực đơn nào. Hãy tạo thực đơn đầu tiên.</p>
+                        <div className="empty-state"><span className="empty-state-icon">📅</span><strong>Chưa có thực đơn nào</strong><p>Hãy tạo thực đơn đầu tiên cho tuần này.</p></div>
                     ) : (
                         <div className="table-container">
                             <table>
@@ -603,12 +618,13 @@ const handleGenerateShoppingList = async (plan) => {
                                 <tbody>
                                     {plans.map((plan) => (
                                         <tr key={plan.id}>
-                                            <td>{plan.plan_name}</td>
-                                            <td>{formatDate(plan.start_date)}</td>
-                                            <td>{formatDate(plan.end_date)}</td>
+                                            <td><strong>{plan.plan_name}</strong></td>
+                                            <td>{formatDisplayDate(plan.start_date)}</td>
+                                            <td>{formatDisplayDate(plan.end_date)}</td>
                                             <td>{plan.items?.length || 0}</td>
                                             <td>
-                                                <button
+                                                <div className="action-group">
+                                                <button className="btn btn-secondary btn-sm" type="button"
                                                     onClick={() =>
                                                         handleViewDetail(plan.id)
                                                     }
@@ -616,14 +632,14 @@ const handleGenerateShoppingList = async (plan) => {
                                                     Chi tiết
                                                 </button>
 
-                                                <button
+                                                <button className="btn btn-secondary btn-sm" type="button"
                                                     onClick={() =>
                                                         openEditForm(plan)
                                                     }
                                                 >
                                                     Sửa
                                                 </button>
-                                                <button
+                                                <button className="btn btn-primary btn-sm" type="button"
                                                     onClick={() => handleGenerateShoppingList(plan)}
                                                     disabled={generatingListId !== null}
                                                     >
@@ -631,13 +647,14 @@ const handleGenerateShoppingList = async (plan) => {
                                                     ? "Đang tạo..."
                                                     : "Tạo danh sách mua sắm"}
                                                 </button>
-                                                <button
+                                                <button className="btn btn-danger btn-sm" type="button"
                                                     onClick={() =>
                                                         handleDelete(plan.id)
                                                     }
                                                 >
                                                     Xóa
                                                 </button>
+                                            </div>
                                             </td>
                                         </tr>
                                     ))}

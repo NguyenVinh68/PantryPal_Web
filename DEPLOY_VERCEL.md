@@ -47,5 +47,5 @@ Hạn mức Starter được tính theo lưu trữ và Request Units. Khi cụm 
 
 - Vercel Hobby miễn phí cho dự án cá nhân, không mang tính thương mại. Nếu vượt hạn mức, một số tính năng phải đợi sang chu kỳ tiếp theo thay vì tự động nâng gói.
 - Khóa Groq đã gửi trong cuộc trò chuyện trước đó nên được thu hồi và thay bằng khóa mới trước khi công khai.
-- Dự án hiện không có Git repository; `npx vercel --prod` triển khai trực tiếp từng thư mục từ máy này.
+- Hai project đã được nối với GitHub repository [NguyenVinh68/PantryPal_Web](https://github.com/NguyenVinh68/PantryPal_Web) (thư mục gốc lần lượt là `frontend` và `backend`). Mỗi lần push lên nhánh `main`, Vercel tự deploy lại; `npx vercel --prod` vẫn dùng được khi muốn deploy thủ công từ máy.
 

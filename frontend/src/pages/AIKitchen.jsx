@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import api from "../services/api";
+import Markdown from "../components/Markdown";
 import { useAuth } from "../context/AuthContext";
 
 const CHAT_HISTORY_LIMIT = 80;
@@ -238,7 +239,7 @@ function AIKitchen() {
                             {!suggestionLoading && <span aria-hidden="true">↗</span>}
                         </button>
                     </form>
-                    {suggestion && <div className="ai-answer" aria-live="polite">{suggestion}</div>}
+                    {suggestion && <div className="ai-answer" aria-live="polite"><Markdown text={suggestion} /></div>}
                 </section>
 
                 <section className="content-card ai-chat-card">
@@ -253,7 +254,11 @@ function AIKitchen() {
                         {messages.map((item) => (
                             <div className={`ai-message ${item.role}`} key={item.id}>
                                 <span className="ai-message-avatar">{item.role === "assistant" ? "✦" : "Bạn"}</span>
-                                <p>{item.content}</p>
+                                <div className="ai-bubble">
+                                    {item.role === "assistant"
+                                        ? <Markdown text={item.content} />
+                                        : <p>{item.content}</p>}
+                                </div>
                             </div>
                         ))}
                         {chatLoading && <div className="ai-typing"><span /><span /><span /> PantryPal đang trả lời</div>}

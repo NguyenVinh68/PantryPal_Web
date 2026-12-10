@@ -197,6 +197,7 @@ function Recipes() {
 
             setEditingId(id);
             setSelectedRecipe(null);
+            window.scrollTo({ top: 0, behavior: "smooth" });
 
             setForm({
                 title: recipe.title || "",
@@ -242,6 +243,9 @@ function Recipes() {
             const response = await api.get(`/recipes/${id}`);
             setSelectedRecipe(response.data.data);
             setError("");
+            requestAnimationFrame(() => {
+                document.getElementById("recipe-detail")?.scrollIntoView({ behavior: "smooth", block: "start" });
+            });
         } catch (err) {
             console.error(err);
             setError(
@@ -709,7 +713,7 @@ function Recipes() {
             </section>
 
             {selectedRecipe && (
-                <section className="content-card">
+                <section className="content-card" id="recipe-detail">
                     <div className="section-heading">
                         <div>
                             <h2>Chi tiết: {selectedRecipe.title}</h2>
