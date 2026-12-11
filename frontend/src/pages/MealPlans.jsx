@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from "react";
 import api from "../services/api";
+import { ChapterEyebrow } from "../components/Story";
 
 const mealTypes = [
     { value: "breakfast", label: "Bữa sáng" },
@@ -357,7 +358,7 @@ const handleGenerateShoppingList = async (plan) => {
         <div className="page">
             <div className="page-header">
                 <div>
-                    <p className="eyebrow">PANTRYPAL <span className="eyebrow-divider">/</span> THỰC ĐƠN</p>
+                    <ChapterEyebrow />
                     <h1>Quản lý thực đơn</h1>
                     <p className="subtitle">Lên kế hoạch bữa ăn cho cả tuần, rồi tạo danh sách đi chợ chỉ với một cú nhấp.</p>
                 </div>

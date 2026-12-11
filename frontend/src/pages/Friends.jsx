@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import api from "../services/api";
+import { ChapterEyebrow } from "../components/Story";
 
 function Friends() {
     const [overview, setOverview] = useState({ friends: [], incoming: [], outgoing: [] });
@@ -20,7 +21,13 @@ function Friends() {
                 api.get("/friends"),
                 api.get("/recipes/friends")
             ]);
-            setOverview(friendsResponse.data.data || { friends: [], incoming: [], outgoing: [] });
+            // Luôn đủ 3 mảng, kể cả khi API trả thiếu trường → không bao giờ đọc .length của undefined
+            const data = friendsResponse.data.data || {};
+            setOverview({
+                friends: Array.isArray(data.friends) ? data.friends : [],
+                incoming: Array.isArray(data.incoming) ? data.incoming : [],
+                outgoing: Array.isArray(data.outgoing) ? data.outgoing : [],
+            });
             setRecipes(recipeResponse.data.data || []);
             setError("");
         } catch (requestError) {
@@ -142,7 +149,7 @@ function Friends() {
         <main className="page">
             <header className="page-header">
                 <div>
-                    <p className="eyebrow">PANTRYPAL / BẠN BÈ</p>
+                    <ChapterEyebrow />
                     <h1>Bếp vui hơn khi có bạn</h1>
                     <p className="subtitle">Kết bạn để cùng chia sẻ công thức riêng tư trong nhóm của bạn.</p>
                 </div>
