@@ -83,6 +83,12 @@ function Friends() {
         }
     };
 
+    const markSaved = (recipeId) => {
+        setRecipes((current) => current.map((recipe) =>
+            recipe.id === recipeId ? { ...recipe, already_saved: true } : recipe
+        ));
+    };
+
     const saveRecipe = async (recipeId) => {
         try {
             setBusyId(recipeId);
@@ -90,9 +96,11 @@ function Friends() {
             const response = await api.post(`/recipes/${recipeId}/save`, { force_duplicate: false });
             const savedTitle = response.data.data?.title;
             setMessage(`${response.data.message}${savedTitle ? ` (${savedTitle})` : ""}`);
+            markSaved(recipeId);
         } catch (requestError) {
             if (requestError.response?.status === 409) {
                 setMessage("Bạn đã lưu công thức này vào danh sách của mình rồi.");
+                markSaved(recipeId);
             } else {
                 setError(requestError.response?.data?.message || "Không thể lưu công thức.");
             }

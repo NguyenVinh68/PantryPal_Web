@@ -11,13 +11,24 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 
 import { AuthProvider, useAuth } from "./context/AuthContext";
+import Icon from "./components/Icon";
 import "./App.css";
+
+const navItems = [
+    { to: "/", icon: "home", label: "Tổng quan" },
+    { to: "/inventory", icon: "pantry", label: "Kho thực phẩm" },
+    { to: "/recipes", icon: "recipe", label: "Công thức của tôi" },
+    { to: "/ai", icon: "sparkle", label: "Trợ lý AI" },
+    { to: "/meal-plans", icon: "calendar", label: "Thực đơn" },
+    { to: "/shopping-list", icon: "cart", label: "Danh sách mua sắm" },
+    { to: "/friends", icon: "friends", label: "Bạn bè" },
+];
 
 function ProtectedRoute() {
     const { isAuthenticated, loading } = useAuth();
 
     if (loading) {
-        return <p className="status-message" style={{ padding: 32 }}>Đang kiểm tra đăng nhập...</p>;
+        return <div className="app-loading"><span className="spinner" aria-hidden="true" /> Đang kiểm tra đăng nhập...</div>;
     }
 
     return isAuthenticated
@@ -29,7 +40,7 @@ function PublicOnlyRoute() {
     const { isAuthenticated, loading } = useAuth();
 
     if (loading) {
-        return <p className="status-message" style={{ padding: 32 }}>Đang kiểm tra đăng nhập...</p>;
+        return <div className="app-loading"><span className="spinner" aria-hidden="true" /> Đang kiểm tra đăng nhập...</div>;
     }
 
     if (!isAuthenticated) {
@@ -53,69 +64,33 @@ function AppLayout() {
             <aside className="sidebar">
                 <div className="sidebar-top-row">
                     <div className="brand">
-                        <span className="brand-icon">P</span>
+                        <span className="brand-icon"><Icon name="leaf" size={20} strokeWidth={2} /></span>
                         <span>PantryPal</span>
                     </div>
                     <button
                         type="button"
                         className="mobile-logout-btn"
                         onClick={handleLogout}
+                        aria-label="Đăng xuất"
                     >
-                        Đăng xuất
+                        <Icon name="logout" size={18} />
                     </button>
                 </div>
 
-                <p className="sidebar-label">MENU GIA ĐÌNH</p>
+                <p className="sidebar-label">Bếp nhà mình</p>
 
                 <nav className="sidebar-nav">
-                    <NavLink to="/" end className={({ isActive }) =>
-                        `nav-item ${isActive ? "active" : ""}`
-                    }>
-                        <span>▦</span>
-                        Tổng quan
-                    </NavLink>
-
-                    <NavLink to="/inventory" className={({ isActive }) =>
-                        `nav-item ${isActive ? "active" : ""}`
-                    }>
-                        <span>🥬</span>
-                        Kho thực phẩm
-                    </NavLink>
-
-                    <NavLink to="/recipes" className={({ isActive }) =>
-                        `nav-item ${isActive ? "active" : ""}`
-                    }>
-                        <span>🍳</span>
-                        Công thức của tôi
-                    </NavLink>
-
-                    <NavLink to="/ai" className={({ isActive }) =>
-                        `nav-item ${isActive ? "active" : ""}`
-                    }>
-                        <span>✦</span>
-                        Trợ lý AI
-                    </NavLink>
-
-                    <NavLink to="/friends" className={({ isActive }) =>
-                        `nav-item ${isActive ? "active" : ""}`
-                    }>
-                        <span>🫶</span>
-                        Bạn bè
-                    </NavLink>
-
-                    <NavLink to="/meal-plans" className={({ isActive }) =>
-                        `nav-item ${isActive ? "active" : ""}`
-                    }>
-                        <span>📅</span>
-                        Thực đơn
-                    </NavLink>
-
-                    <NavLink to="/shopping-list" className={({ isActive }) =>
-                        `nav-item ${isActive ? "active" : ""}`
-                    }>
-                        <span>🛒</span>
-                        Danh sách mua sắm
-                    </NavLink>
+                    {navItems.map((item) => (
+                        <NavLink
+                            key={item.to}
+                            to={item.to}
+                            end={item.to === "/"}
+                            className={({ isActive }) => `nav-item ${isActive ? "active" : ""}`}
+                        >
+                            <Icon name={item.icon} />
+                            <span>{item.label}</span>
+                        </NavLink>
+                    ))}
                 </nav>
 
                 <div className="sidebar-bottom">
@@ -126,10 +101,10 @@ function AppLayout() {
                     <div className="profile-meta">
                         <strong>{user?.full_name || "Người dùng"}</strong>
                         <span>{user?.email || "PantryPal Member"}</span>
-                        <button type="button" className="btn-link-logout" onClick={handleLogout}>
-                            Đăng xuất
-                        </button>
                     </div>
+                    <button type="button" className="btn-link-logout" onClick={handleLogout} aria-label="Đăng xuất" title="Đăng xuất">
+                        <Icon name="logout" size={18} />
+                    </button>
                 </div>
             </aside>
 

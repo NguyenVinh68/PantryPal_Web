@@ -3,6 +3,16 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import api from "../services/api";
 
+const foodIcons = {
+    meat: "🥩", seafood: "🐟", vegetable: "🥬", fruit: "🍎",
+    dairy: "🧀", grain: "🍚", spice: "🧂", other: "🧺",
+};
+
+const foodLabels = {
+    meat: "Thịt", seafood: "Hải sản", vegetable: "Rau củ", fruit: "Trái cây",
+    dairy: "Sữa & trứng", grain: "Ngũ cốc", spice: "Gia vị", other: "Khác",
+};
+
 function Dashboard() {
     const [ingredients, setIngredients] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -50,7 +60,7 @@ function Dashboard() {
     }).length;
 
     const categoryCount = new Set(
-        ingredients.map((item) => item.category).filter(Boolean)
+        ingredients.map((item) => item.food_type || item.category).filter(Boolean)
     ).size;
 
     const formatExpiry = (value) => value
@@ -147,13 +157,13 @@ function Dashboard() {
 
                 {!loading && !error && ingredients.length > 0 && (
                     <div className="ingredient-list">
-                        {ingredients.map((item) => (
+                        {ingredients.slice(0, 9).map((item) => (
                             <article className="ingredient-item" key={item.id}>
-                                <div className="ingredient-icon">🥬</div>
+                                <div className="ingredient-icon">{foodIcons[item.food_type] || "🧺"}</div>
 
                                 <div className="ingredient-info">
                                     <h3>{item.name}</h3>
-                                    <p>{item.category || "Chưa phân loại"}</p>
+                                    <p>{foodLabels[item.food_type] || item.category || "Chưa phân loại"}</p>
                                 </div>
 
                                 <div className="ingredient-quantity">
@@ -164,7 +174,7 @@ function Dashboard() {
                                 </div>
 
                                 <div className="ingredient-expiry">
-                                    <span>HẠN DÙNG</span>
+                                    <span>Hạn dùng</span>
                                     <strong>{formatExpiry(item.expiry_date)}</strong>
                                 </div>
                             </article>

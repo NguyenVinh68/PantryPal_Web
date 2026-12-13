@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import Icon from "../components/Icon";
 
 function Register() {
     const navigate = useNavigate();
@@ -44,12 +45,26 @@ function Register() {
 
     return (
         <div className="auth-container">
+            <aside className="auth-showcase" aria-hidden="true">
+                <div className="auth-showcase-brand">
+                    <span className="brand-icon"><Icon name="leaf" size={20} strokeWidth={2} /></span>
+                    PantryPal
+                </div>
+                <div className="auth-showcase-copy">
+                    <h2>Biết trong bếp có gì,<br />nấu gì cũng dễ.</h2>
+                    <p>Theo dõi hạn dùng, lên thực đơn cả tuần và để trợ lý AI gợi ý món từ chính nguyên liệu nhà bạn.</p>
+                </div>
+                <ul className="auth-showcase-list">
+                    <li><span>🥬</span> Nhắc nguyên liệu sắp hết hạn</li>
+                    <li><span>📅</span> Thực đơn &amp; danh sách đi chợ tự động</li>
+                    <li><span>✦</span> Gợi ý món bằng AI</li>
+                </ul>
+            </aside>
             <form className="auth-card" onSubmit={handleSubmit}>
                 <div className="auth-brand">
-                    <span className="brand-icon">P</span>
-                    <h1>PantryPal</h1>
+                    <h1>Tạo tài khoản</h1>
                 </div>
-                <p className="auth-subtitle">Tạo tài khoản cá nhân mới</p>
+                <p className="auth-subtitle">Bắt đầu quản lý căn bếp của bạn chỉ trong một phút</p>
 
                 {error && (
                     <div className="auth-error">{error}</div>

@@ -11,6 +11,8 @@ const db = mysql.createPool({
     connectionLimit: 10,
     queueLimit: 0,
     allowPublicKeyRetrieval: true,
+    // Trả cột DATE về dạng "YYYY-MM-DD" thay vì Date (tránh lệch 1 ngày do múi giờ UTC+7)
+    dateStrings: ["DATE"],
     ...(process.env.DB_SSL?.trim().toLowerCase() === "true"
         ? { ssl: { minVersion: "TLSv1.2" } }
         : {})
