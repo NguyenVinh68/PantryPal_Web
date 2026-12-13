@@ -1,4 +1,5 @@
-import { BrowserRouter, Routes, Route, NavLink, Navigate, Outlet, useNavigate } from "react-router-dom";
+import { useEffect } from "react";
+import { BrowserRouter, Routes, Route, NavLink, Navigate, Outlet, useLocation, useNavigate } from "react-router-dom";
 
 import Dashboard from "./pages/Dashboard";
 import Inventory from "./pages/Inventory";
@@ -12,17 +13,10 @@ import Register from "./pages/Register";
 
 import { AuthProvider, useAuth } from "./context/AuthContext";
 import Icon from "./components/Icon";
+import { chapters } from "./story/chapters";
+import { NextChapter } from "./components/Story";
 import "./App.css";
 
-const navItems = [
-    { to: "/", icon: "home", label: "Tổng quan" },
-    { to: "/inventory", icon: "pantry", label: "Kho thực phẩm" },
-    { to: "/recipes", icon: "recipe", label: "Công thức của tôi" },
-    { to: "/ai", icon: "sparkle", label: "Trợ lý AI" },
-    { to: "/meal-plans", icon: "calendar", label: "Thực đơn" },
-    { to: "/shopping-list", icon: "cart", label: "Danh sách mua sắm" },
-    { to: "/friends", icon: "friends", label: "Bạn bè" },
-];
 
 function ProtectedRoute() {
     const { isAuthenticated, loading } = useAuth();
@@ -53,6 +47,12 @@ function PublicOnlyRoute() {
 function AppLayout() {
     const { user, logout } = useAuth();
     const navigate = useNavigate();
+    const location = useLocation();
+
+    // Sang chương mới thì bắt đầu đọc từ đầu trang.
+    useEffect(() => {
+        window.scrollTo({ top: 0 });
+    }, [location.pathname]);
 
     const handleLogout = () => {
         logout();
@@ -77,18 +77,21 @@ function AppLayout() {
                     </button>
                 </div>
 
-                <p className="sidebar-label">Bếp nhà mình</p>
+                <p className="sidebar-label">Một ngày trong bếp</p>
 
                 <nav className="sidebar-nav">
-                    {navItems.map((item) => (
+                    {chapters.map((item) => (
                         <NavLink
-                            key={item.to}
-                            to={item.to}
-                            end={item.to === "/"}
+                            key={item.path}
+                            to={item.path}
+                            end={item.path === "/"}
                             className={({ isActive }) => `nav-item ${isActive ? "active" : ""}`}
                         >
                             <Icon name={item.icon} />
-                            <span>{item.label}</span>
+                            <span>{item.nav}</span>
+                            <small className="nav-chapter" aria-hidden="true">
+                                {item.number === 0 ? "✦" : item.number}
+                            </small>
                         </NavLink>
                     ))}
                 </nav>
@@ -109,7 +112,11 @@ function AppLayout() {
             </aside>
 
             <div className="main-content">
-                <Outlet />
+                {/* key theo đường dẫn: mỗi lần đổi chương, khối này được dựng lại và chạy hiệu ứng "lật trang" */}
+                <div className="page-turn" key={location.pathname}>
+                    <Outlet />
+                    {location.pathname !== "/" && <NextChapter />}
+                </div>
             </div>
         </div>
     );

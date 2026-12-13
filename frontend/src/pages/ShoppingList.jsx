@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from "react";
 import api from "../services/api";
+import { ChapterEyebrow } from "../components/Story";
 
 const foodTypes = [
     { value: "meat", label: "Thịt", icon: "🥩" },
@@ -303,7 +304,7 @@ function ShoppingList() {
         <div className="page">
             <div className="page-header">
                 <div>
-                    <p className="eyebrow">PANTRYPAL <span className="eyebrow-divider">/</span> ĐI CHỢ</p>
+                    <ChapterEyebrow />
                     <h1>Danh sách mua sắm</h1>
                     <p className="subtitle">Ghi lại những gì cần mua và đánh dấu khi đã bỏ vào giỏ.</p>
                 </div>

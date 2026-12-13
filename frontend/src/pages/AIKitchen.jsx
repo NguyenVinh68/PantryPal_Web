@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import api from "../services/api";
+import { ChapterEyebrow } from "../components/Story";
 import Markdown from "../components/Markdown";
 import { useAuth } from "../context/AuthContext";
 
@@ -165,7 +166,7 @@ function AIKitchen() {
         <main className="page ai-page">
             <header className="page-header">
                 <div>
-                    <p className="eyebrow">PANTRYPAL <span className="eyebrow-divider">/</span> BẾP THÔNG MINH</p>
+                    <ChapterEyebrow />
                     <h1>Trợ lý bếp của bạn</h1>
                     <p className="subtitle">Gợi ý món hợp với nguyên liệu đang có, hoặc hỏi AI bất cứ điều gì về bữa ăn.</p>
                 </div>

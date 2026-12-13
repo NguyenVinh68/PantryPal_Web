@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from "react";
 import api from "../services/api";
+import { ChapterEyebrow } from "../components/Story";
 
 const initialForm = {
     name: "",
@@ -275,7 +276,7 @@ const safeCount = ingredients.filter(
         <main className="page">
             <div className="page-header">
                 <div>
-                    <p className="eyebrow">PANTRYPAL <span className="eyebrow-divider">/</span> KHO BẾP</p>
+                    <ChapterEyebrow />
                     <h1>Quản lý kho thực phẩm</h1>
                     <p className="subtitle">Theo dõi và quản lý nguyên liệu đang có trong kho.</p>
                 </div>

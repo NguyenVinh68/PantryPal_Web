@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import api from "../services/api";
+import { ChapterEyebrow } from "../components/Story";
 
 const emptyIngredient = {
     user_ingredient_id: "",
@@ -364,7 +365,7 @@ function Recipes() {
         <main className="page">
             <div className="page-header">
                 <div>
-                    <p className="eyebrow">PANTRYPAL / MY RECIPES</p>
+                    <ChapterEyebrow />
                     <h1>Công thức của tôi</h1>
                     <p className="subtitle">
                         Quản lý công thức cá nhân và chọn món nào bạn muốn chia sẻ với bạn bè.

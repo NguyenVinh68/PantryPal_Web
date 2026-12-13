@@ -1,5 +1,8 @@
 // Bộ icon nét mảnh dùng chung (stroke = currentColor)
 const paths = {
+    arrow: (
+        <path d="M5 12h14M13 6l6 6-6 6" />
+    ),
     home: (
         <>
             <path d="M3 10.5 12 3l9 7.5" />
