@@ -29,7 +29,6 @@ PantryPal giúp bạn theo dõi thực phẩm trong kho, lưu công thức từ 
 - [Cấu hình môi trường](#-cấu-hình-môi-trường)
 - [API](#-api)
 - [Triển khai lên Vercel](#-triển-khai-lên-vercel)
-- [Nhật ký thay đổi](#-nhật-ký-thay-đổi)
 - [Quyền riêng tư và lưu ý](#-quyền-riêng-tư-và-lưu-ý)
 - [Tác giả](#-tác-giả)
 
@@ -51,6 +50,8 @@ PantryPal giúp bạn theo dõi thực phẩm trong kho, lưu công thức từ 
 ---
 
 ## 🎨 Giao diện
+
+Từ trang Tổng quan, bạn có thể xem nguyên liệu sắp hết hạn, chọn món phù hợp với kho rồi lập thực đơn. Danh sách mua sắm tổng hợp phần nguyên liệu còn thiếu.
 
 - Phong cách "bếp nhà": nền giấy ấm, màu chủ đạo xanh lá `#1f5f45`, điểm nhấn cam `#e0673a`, font **Be Vietnam Pro** hiển thị tốt tiếng Việt.
 - Thanh điều hướng bên trái có icon; trên điện thoại (≤ 900px) chuyển thành thanh trên cùng cuộn ngang.
@@ -285,20 +286,7 @@ Hướng dẫn tạo database, cấu hình biến môi trường, CORS và deplo
 - API key Groq chỉ được backend sử dụng; không đặt khóa trong biến `VITE_*` vì các biến đó được đóng gói vào frontend.
 - Khi dùng tính năng AI, câu hỏi, một phần lịch sử hội thoại và tối đa 60 nguyên liệu trong kho (tên, loại, số lượng, đơn vị, hạn dùng) được gửi từ backend đến Groq để tạo câu trả lời.
 - AI có thể trả lời sai. Hãy tự kiểm tra dị ứng, hạn sử dụng và hướng dẫn an toàn thực phẩm trước khi nấu.
-- Database cloud mới chỉ có schema; dữ liệu local không tự động được chuyển lên.
-
----
-
-## 📝 Nhật ký thay đổi
-
-### Tháng 12/2026 — Giao diện mới và sửa lỗi
-
-- Thiết kế lại toàn bộ giao diện (xem mục [Giao diện](#-giao-diện)).
-- **Sửa lỗi hạn dùng lệch 1 ngày:** cột `DATE` của MySQL trước đây bị chuyển sang giờ UTC nên ở múi giờ Việt Nam (UTC+7) nhập ngày 11 lại hiện ngày 10. Backend giờ trả ngày dạng `YYYY-MM-DD` (`dateStrings` trong `backend/src/config/db.js`).
-- Nút **Lưu bản sao** ở trang Bạn bè chuyển ngay sang **Đã lưu** sau khi lưu, không cần tải lại trang.
-- Trang Tổng quan hiển thị đúng nhóm thực phẩm và số nhóm (trước đây luôn là "Chưa phân loại" và 0).
-- Câu trả lời AI hiển thị định dạng Markdown thay vì ký hiệu `**`, `###`.
-- Danh sách mua sắm không còn giữ thông báo cũ sau khi đánh dấu đã mua.
+- Dữ liệu trên máy cá nhân không tự đồng bộ với cơ sở dữ liệu trên máy chủ.
 
 ---
 
@@ -308,4 +296,3 @@ Hướng dẫn tạo database, cấu hình biến môi trường, CORS và deplo
 GitHub: [github.com/NguyenVinh68](https://github.com/NguyenVinh68)
 
 *PantryPal là dự án học tập và thực hành phát triển ứng dụng web full-stack.*
-
