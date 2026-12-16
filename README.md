@@ -1,4 +1,4 @@
-# 🥕 PantryPal – Quản lý thực phẩm và lên thực đơn
+# PantryPal – Quản lý thực phẩm và lên thực đơn
 
 <p align="center">
   <strong>Theo dõi hạn dùng · Chọn món từ kho · Mua đúng phần còn thiếu</strong><br>
@@ -6,16 +6,16 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white" alt="React 19">
-  <img src="https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white" alt="Vite 8">
-  <img src="https://img.shields.io/badge/Express-5-24292F?logo=express&logoColor=white" alt="Express 5">
-  <img src="https://img.shields.io/badge/Database-MySQL-4479A1?logo=mysql&logoColor=white" alt="Database MySQL">
+  <img src="https://img.shields.io/badge/React-19-149ECA" alt="React 19">
+  <img src="https://img.shields.io/badge/Vite-8-646CFF" alt="Vite 8">
+  <img src="https://img.shields.io/badge/Express-5-24292F" alt="Express 5">
+  <img src="https://img.shields.io/badge/Database-MySQL-4479A1" alt="Database MySQL">
   <img src="https://img.shields.io/badge/AI-Groq-F55036" alt="AI Groq">
 </p>
 
-<p align="center"><a href="https://pantrypal-web-flax.vercel.app"><strong>Xem bản demo ↗</strong></a></p>
+<p align="center"><a href="https://pantrypal-web-flax.vercel.app"><strong>Xem bản demo</strong></a></p>
 
-## 📖 Giới thiệu
+## Giới thiệu
 
 PantryPal kết nối kho thực phẩm, công thức và thực đơn tuần. Khi bạn chọn món cho từng bữa, ứng dụng tính lại lượng nguyên liệu theo số khẩu phần rồi đối chiếu với kho để lập danh sách đi chợ.
 
@@ -23,21 +23,21 @@ Bạn có thể tự tạo công thức, chia sẻ với bạn bè hoặc lưu m
 
 > Trước khi tạo danh sách đi chợ, hãy kiểm tra các mục đã hết hạn. Phép tính lượng còn thiếu hiện vẫn tính cả những mục này nếu chúng còn trong kho.
 
-## 🧭 Mục lục
+## Mục lục
 
-- [Tính năng](#-tính-năng)
-- [Luồng từ kho đến danh sách mua sắm](#-luồng-từ-kho-đến-danh-sách-mua-sắm)
-- [Công nghệ](#-công-nghệ)
-- [Cấu trúc thư mục](#-cấu-trúc-thư-mục)
-- [Cài đặt và chạy](#-cài-đặt-và-chạy)
-- [Tài khoản và phân quyền](#-tài-khoản-và-phân-quyền)
-- [Cấu hình và an toàn](#-cấu-hình-và-an-toàn)
-- [API](#-api)
-- [Triển khai lên Vercel](#-triển-khai-lên-vercel)
-- [Giới hạn hiện tại](#-giới-hạn-hiện-tại)
-- [Tác giả](#-tác-giả)
+- [Tính năng](#tính-năng)
+- [Luồng từ kho đến danh sách mua sắm](#luồng-từ-kho-đến-danh-sách-mua-sắm)
+- [Công nghệ](#công-nghệ)
+- [Cấu trúc thư mục](#cấu-trúc-thư-mục)
+- [Cài đặt và chạy](#cài-đặt-và-chạy)
+- [Tài khoản và phân quyền](#tài-khoản-và-phân-quyền)
+- [Cấu hình và an toàn](#cấu-hình-và-an-toàn)
+- [API](#api)
+- [Triển khai lên Vercel](#triển-khai-lên-vercel)
+- [Giới hạn hiện tại](#giới-hạn-hiện-tại)
+- [Tác giả](#tác-giả)
 
-## ✨ Tính năng
+## Tính năng
 
 | Khu vực | Chức năng |
 |---|---|
@@ -50,7 +50,7 @@ Bạn có thể tự tạo công thức, chia sẻ với bạn bè hoặc lưu m
 | **Trợ lý AI** | Gợi ý món từ kho nguyên liệu và trả lời câu hỏi về nấu ăn bằng tiếng Việt qua Groq. Giao diện yêu cầu bạn đồng ý gửi dữ liệu kho trước khi dùng AI. |
 | **Tổng quan** | Số nguyên liệu trong kho, sắp hết hạn, đã quá hạn, số nhóm thực phẩm và danh sách nguyên liệu gần nhất. |
 
-### 🔄 Luồng từ kho đến danh sách mua sắm
+### Luồng từ kho đến danh sách mua sắm
 
 1. Nhập nguyên liệu, số lượng, đơn vị và hạn dùng. Lọc nhóm **Sắp hết hạn** để ưu tiên món cần nấu trước.
 2. Tạo công thức từ nguyên liệu trong kho, điền định lượng và đánh dấu thành phần tùy chọn.
@@ -60,7 +60,7 @@ Bạn có thể tự tạo công thức, chia sẻ với bạn bè hoặc lưu m
 
 **Ví dụ** · Một công thức cần 300 g thịt bò cho 2 người. Nếu lên kế hoạch cho 4 người, PantryPal tính cần 600 g. Khi kho còn 100 g cùng loại, danh sách mua sắm sẽ ghi 500 g. Có thể xem cách tính trong [shoppingListModel.js](backend/src/models/shoppingListModel.js).
 
-## 🧰 Công nghệ
+## Công nghệ
 
 - **React 19, React Router và Vite 8** dựng các màn hình và điều hướng.
 - **Axios** gửi yêu cầu tới API và đính kèm JWT.
@@ -68,7 +68,7 @@ Bạn có thể tự tạo công thức, chia sẻ với bạn bè hoặc lưu m
 - **MySQL hoặc TiDB với mysql2** lưu kho, công thức, thực đơn, danh sách mua sắm và quan hệ bạn bè.
 - **Groq Chat Completions** xử lý gợi ý món và hội thoại khi được bật.
 
-## 🗂 Cấu trúc thư mục
+## Cấu trúc thư mục
 
 ~~~text
 PantryPal_Web/
@@ -104,7 +104,7 @@ PantryPal_Web/
 └── README.md
 ~~~
 
-## 🚀 Cài đặt và chạy
+## Cài đặt và chạy
 
 ### Yêu cầu
 
@@ -154,7 +154,7 @@ Mở [http://localhost:5173](http://localhost:5173) hoặc địa chỉ do Vite 
 
 Trong `frontend`, chạy `npm run lint`, `npm run build` và `npm run preview`. Để bản xem trước gọi đúng API cục bộ, đặt `VITE_API_URL=http://localhost:5000/api` **trước khi build** và cho phép địa chỉ của bản xem trước trong `CORS_ORIGINS`.
 
-## 🔐 Tài khoản và phân quyền
+## Tài khoản và phân quyền
 
 Người dùng đăng ký và đăng nhập bằng giao diện web. API xác minh JWT và đọc tài khoản hiện tại trước khi xử lý dữ liệu cá nhân.
 
@@ -162,7 +162,7 @@ Trong `backend`, [tập lệnh quản trị](backend/scripts/createAdmin.js) h�
 
 > Nếu email đã tồn tại, lệnh sẽ cập nhật tên, đặt lại mật khẩu, kích hoạt tài khoản và cấp vai trò quản trị. Hãy kiểm tra đúng email và cơ sở dữ liệu trước khi chạy. Phiên bản giao diện hiện tại chưa có trang quản trị riêng.
 
-## ⚙ Cấu hình và an toàn
+## Cấu hình và an toàn
 
 Mẫu biến backend nằm trong [`backend/.env.example`](backend/.env.example). Không commit tệp `.env` hoặc đưa khóa bí mật vào mã frontend.
 
@@ -196,7 +196,7 @@ Giao diện yêu cầu xác nhận trước khi dùng trợ lý. Khi gửi yêu 
 
 Giữ khóa Groq trong môi trường backend. Mọi biến có tiền tố `VITE_` đều có thể xuất hiện trong mã tải về trình duyệt.
 
-## 🔌 API
+## API
 
 Các đường dẫn dưới đây dùng tiền tố `/api`. Đăng ký, đăng nhập và kiểm tra tình trạng dịch vụ là các thao tác công khai. Với các yêu cầu còn lại, gửi JWT trong tiêu đề HTTP sau.
 
@@ -255,7 +255,7 @@ Authorization: Bearer <JWT>
 | POST | `/api/ai/chat` | Hỏi đáp về nấu ăn và nguyên liệu |
 | GET | `/api/health` | Kiểm tra API và kết nối database |
 
-## ☁ Triển khai lên Vercel
+## Triển khai lên Vercel
 
 Giao diện và API được triển khai từ hai thư mục riêng trong cùng kho mã nguồn.
 
@@ -268,14 +268,14 @@ API cần kết nối tới cơ sở dữ liệu tương thích MySQL mà máy c
 
 Hướng dẫn tạo database, cấu hình biến môi trường, CORS và deploy từng project nằm trong [`DEPLOY_VERCEL.md`](DEPLOY_VERCEL.md).
 
-## 🧩 Giới hạn hiện tại
+## Giới hạn hiện tại
 
 - Danh sách tự động bỏ qua nguyên liệu tùy chọn và đưa ra cảnh báo nếu thiếu định lượng. Các đơn vị không quy đổi được có thể xuất hiện thành những dòng riêng.
 - Kho cục bộ và kho trên bản demo dùng các cơ sở dữ liệu độc lập.
 - Gợi ý của AI có thể sai. Kiểm tra lại nguyên liệu, dị ứng và hạn dùng trước khi nấu.
 - Backend chưa có bộ kiểm thử tự động được cấu hình trong `npm test`.
 
-## 👤 Tác giả
+## Tác giả
 
 **Nguyễn Quang Vinh** · [GitHub](https://github.com/NguyenVinh68)
 
